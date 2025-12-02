@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block title %}Editar Horario{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h3 class="mb-3">Editar Horario</h3>
+
+
+
+    <form action="{{ url_for('horarios.update', id=horario.id) }}" method="POST" class="card p-4 shadow-sm">
+
+        <!-- Paralelo -->
+        <div class="mb-3">
+            <label class="form-label">Paralelo</label>
+            <select name="paralelo_id" class="form-select" required>
+                {% for p in paralelos %}
+                <option value="{{ p.id }}" {% if p.id==horario.paralelo_id %}selected{% endif %}>
+                    Paralelo {{ p.nombre }} | {{ p.materia.nombre }} | Docente: {{ p.docente.nombre }} | Turno: {{
+                    p.turno.nombre }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="row g-3">
+            <!-- Día -->
+            <div class="col-md-6">
+                <label class="form-label">Día</label>
+                <select name="dia" class="form-select" required>
+                    {% for d in dias %}
+                    <option value="{{ d }}" {% if d==horario.dia %}selected{% endif %}>
+                        {{ d | capitalize }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <!-- Aula -->
+            <div class="col-md-6">
+                <label class="form-label">Aula</label>
+                <select name="aula_id" class="form-select" required>
+                    {% for a in aulas %}
+                    <option value="{{ a.id }}" {% if a.id==horario.aula_id %}selected{% endif %}>
+                        {{ a.nombre }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <!-- Hora inicio -->
+            <div class="col-md-6">
+                <label for="hora_inicio" class="form-label">Hora Inicio</label>
+                <input type="time" class="form-control" id="hora_inicio" name="hora_inicio"
+                    value="{{ horario.hora_inicio.strftime('%H:%M') }}" required>
+            </div>
+
+            <!-- Hora fin -->
+            <div class="col-md-6">
+                <label for="hora_fin" class="form-label">Hora Fin</label>
+                <input type="time" class="form-control" id="hora_fin" name="hora_fin"
+                    value="{{ horario.hora_fin.strftime('%H:%M') }}" required>
+            </div>
+        </div>
+
+
+        <!-- Botón actualizar -->
+        <div class="d-flex justify-content-center mt-2">
+            <button type="submit" class="btn btn-success px-5 py-2">Actualizar </button>
+        </div>
+    </form>
+
+</div><br>
+<a href="{{ url_for('horarios.index') }}" class="btn btn-secondary mb-3">Volver</a>
+
+{% endblock %}

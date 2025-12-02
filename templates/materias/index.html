@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Materias{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center my-4">
+    <h2 class="mb-0">Lista de Materias</h2>
+    <a href="{{ url_for('materias.create') }}" class="btn btn-success">+ Nueva Materia</a>
+</div>
+
+
+
+<table class="table table-striped table-bordered">
+  <thead class="table-dark">
+    <tr>
+      <th>ID</th>
+      <th>Nombre</th>
+      <th>Código</th>
+      <th>Docente</th>
+      <th>Carrera</th>
+      <th>Semestre</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for m in materias %}
+    <tr>
+      <td>{{ m.id }}</td>
+      <td>{{ m.nombre }}</td>
+      <td>{{ m.codigo }}</td>
+      <td>{{ m.docente.nombre if m.docente else 'Sin asignar' }}</td>
+      <td>{{ m.carrera.nombre if m.carrera else 'Sin asignar' }}</td>
+      <td>{{ m.semestre.nombre if m.semestre else 'Sin asignar' }}</td>
+      <td>
+        <a href="{{ url_for('materias.edit', id=m.id) }}" class="btn btn-warning btn-sm">Editar</a>
+        <a href="{{ url_for('materias.delete', id=m.id) }}" class="btn btn-danger btn-sm" onclick="return confirm('¿Eliminar esta materia?')">Eliminar</a>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+
+{% endblock %}

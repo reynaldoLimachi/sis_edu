@@ -1,0 +1,25 @@
+<div class="container mt-4">
+    <h3>Mis Horarios</h3>
+    <div class="row">
+        {% for h in horarios %}
+        <div class="col-md-3 col-sm-6 mb-3">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body d-flex flex-column justify-content-between">
+                    <h5 class="card-title text-warning fw-bold">
+                        {{ h.paralelo.nombre }}
+                    </h5>
+                    <p class="card-text">
+                        Materia: {{ h.paralelo.materia.nombre }} <br>
+                        Día: {{ h.dia | capitalize }} <br>
+                        Hora: {{ h.hora_inicio.strftime('%H:%M') }} - {{ h.hora_fin.strftime('%H:%M') }} <br>
+                        Aula: {{ h.aula.nombre }}
+                    </p>
+                    <!--<a href="#" class="btn btn-sm btn-outline-warning mt-auto">Ver más</a>-->
+                </div>
+            </div>
+        </div>
+        {% else %}
+        <p>No tienes horarios asignados.</p>
+        {% endfor %}
+    </div>
+</div>

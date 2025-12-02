@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}Horarios{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3>Lista de Horarios</h3>
+        <a href="{{ url_for('horarios.create') }}" class="btn btn-success mb-3">+ Nuevo Horario</a>
+    </div>    
+
+    <table class="table table-bordered table-striped text-center">
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Paralelo</th>
+                <th>Docente</th>
+                <th>Materia</th>
+                <th>Día</th>
+                <th>Hora Inicio</th>
+                <th>Hora Fin</th>
+                <th>Aula</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for h in horarios %}
+                <tr>
+                    <td>{{ h.id }}</td>
+                    <td>{{ h.paralelo.nombre }} ({{ h.paralelo.turno.nombre }})</td>
+                    <td>{{ h.paralelo.docente.nombre }}</td>
+                    <td>{{ h.paralelo.materia.nombre }}</td>
+                    <td>{{ h.dia }}</td>
+                    <td>{{ h.hora_inicio }}</td>
+                    <td>{{ h.hora_fin }}</td>
+                    <td>{{ h.aula.nombre }}</td>
+
+                    <td>
+                        <a href="{{ url_for('horarios.edit', id=h.id) }}" class="btn btn-sm btn-warning">Editar</a>
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</div>
+
+{% endblock %}

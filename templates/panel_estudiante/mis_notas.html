@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>Mis Notas - {{ session.get('nombre') }}</h2>
+        <a href="{{ url_for('panel_estudiante.reporte_notas_simple', estudiante_id=estudiante.id) }}"
+   class="btn btn-success">
+    Descargar PDF
+</a>
+
+    </div>
+
+    {% if materias %}
+    <div class="table-responsive">
+        <table class="table table-bordered table-striped table-hover align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th>#</th>
+                    <th>Materia</th>
+                    <th>Docente</th>
+                    <th>Primer Parcial</th>
+                    <th>Segundo Parcial</th>
+                    <th>Tercer Parcial</th>
+                    <th>Nota Final</th>
+                    <th>Estado</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for m in materias %}
+                <tr>
+                    <td>{{ loop.index }}</td>
+                    <td>{{ m.materia.nombre }}</td>
+                    <td>{{ m.docente.nombre if m.docente else "N/A" }}</td>
+                    <td>{{ m.nota.primer_parcial|int if m.nota else "N/A" }}</td>
+                    <td>{{ m.nota.segundo_parcial|int if m.nota else "N/A" }}</td>
+                    <td>{{ m.nota.tercer_parcial|int if m.nota else "N/A" }}</td>
+                    <td>{{ m.nota.promedio|int if m.nota else "N/A" }}</td>
+                    <td>
+                        <span
+                            class="badge {{ 'bg-success' if m.nota and m.nota.estado == 'Aprobado' else 'bg-danger' }}">
+                            {{ m.nota.estado if m.nota else "N/A" }}
+                        </span>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <p>No estás inscrito en ninguna materia.</p>
+    {% endif %}
+</div>
+{% endblock %}

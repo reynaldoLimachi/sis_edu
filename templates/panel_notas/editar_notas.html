@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container mt-4">
+    <h3>Editar Nota</h3>
+    <p>Estudiante: <strong>{{ nota.estudiante.nombre }}</strong></p>
+    <p>Materia: <strong>{{ nota.materia.nombre }}</strong></p>
+
+    <form method="POST">
+        <div class="mb-3">
+            <label for="primer_parcial" class="form-label">Primer Parcial</label>
+            <input type="number" name="primer_parcial" id="primer_parcial" class="form-control" value="{{ nota.primer_parcial }}" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="segundo_parcial" class="form-label">Segundo Parcial</label>
+            <input type="number" name="segundo_parcial" id="segundo_parcial" class="form-control" value="{{ nota.segundo_parcial }}" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="tercer_parcial" class="form-label">Tercer Parcial</label>
+            <input type="number" name="tercer_parcial" id="tercer_parcial" class="form-control" value="{{ nota.tercer_parcial }}" required>
+        </div>
+
+        <button type="submit" class="btn btn-success">Actualizar Nota</button>
+        <a href="{{ url_for('panel_notas.materia_estudiantes', materia_id=nota.materia.id) }}" class="btn btn-secondary">Volver</a>
+    </form>
+</div>
+
+{% endblock %}

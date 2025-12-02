@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block content %}
+<!--<h2 class="my-4">Notas de: {{ estudiante.nombre }}</h2>-->
+<div class="d-flex justify-content-between align-items-center my-4">
+    <h2>Notas de: {{ estudiante.nombre }}</h2>
+    <a href="{{ url_for('notas.reporte_historial', id_estudiante=estudiante.id) }}" 
+       class="btn btn-success">
+        Reporte de Historial
+    </a>
+</div>
+
+
+<table class="table table-striped table-bordered">
+    <thead class="table-dark">
+        <tr>
+            <th>Materia</th>
+            <th>1er Parcial</th>
+            <th>2do Parcial</th>
+            <th>3er Parcial</th>
+            <th>Nota Final</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for n in notas %}
+        <tr>
+            <td>{{ n.materia.nombre }}</td>
+            <td>{{ n.primer_parcial }}</td>
+            <td>{{ n.segundo_parcial }}</td>
+            <td>{{ n.tercer_parcial }}</td>
+            <td>{{ n.promedio }}</td>
+            <td>{{ n.estado }}</td>
+            <td>
+                <a href="{{ url_for('notas.edit', id=n.id) }}" class="btn btn-sm btn-warning">Editar</a>
+                <a href="{{ url_for('notas.delete', id=n.id) }}" class="btn btn-sm btn-danger"
+                    onclick="return confirm('¿Seguro que deseas eliminar esta nota?');">
+                    Eliminar
+                </a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<h3 class="mt-4">Registrar Nueva Notas</h3>
+<form action="/notas/store" method="POST">
+
+    <input type="hidden" name="estudiante_id" value="{{ estudiante.id }}">
+
+    <div class="mb-3">
+        <label class="form-label">Materia</label>
+        <select name="materia_id" class="form-select" required>
+            <option value="">-- Seleccione --</option>
+            {% for m in materias %}
+            <option value="{{ m.id }}">{{ m.nombre }}</option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="row">
+        <div class="col">
+            <label>1er Parcial</label>
+            <input type="number" step="0.1" name="primer_parcial" class="form-control" required>
+        </div>
+        <div class="col">
+            <label>2do Parcial</label>
+            <input type="number" step="0.1" name="segundo_parcial" class="form-control" required>
+        </div>
+        <div class="col">
+            <label>3er Parcial</label>
+            <input type="number" step="0.1" name="tercer_parcial" class="form-control" required>
+        </div>
+    </div>
+
+    <button class="btn btn-success mt-3">Guardar Nota</button>
+</form>
+
+<a href="javascript:history.back()" class="btn btn-secondary mt-3">Volver</a>
+
+
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}Semestres{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center my-4">
+    <h2 class="mb-0">Lista de Semestres</h2>
+    <a href="{{ url_for('semestres.create') }}" class="btn btn-success mb-3">+ Nuevo Semestre</a>
+</div>
+
+<table class="table table-striped table-bordered">
+  <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Semestre</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for s in semestres %}
+        <tr>
+            <td>{{ s.id }}</td>
+            <td>{{ s.nombre }}</td>
+            <td>{{ s.numero }}</td>
+            <td>{{ s.estado or 'Sin estado' }}</td>
+
+            <td>
+                <a class="btn btn-warning btn-sm" href="{{ url_for('semestres.edit', id=s.id) }}">Editar</a>
+                
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

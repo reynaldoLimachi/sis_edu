@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Editar Estudiante{% endblock %}
+
+{% block content %}
+<h2 class="my-4">Editar Estudiante</h2>
+
+<form action="{{ url_for('estudiantes.update', id=estudiante.id) }}" method="POST" enctype="multipart/form-data">
+    <div class="mb-3">
+        <label class="form-label">Nombre</label>
+        <input type="text" name="nombre" class="form-control" value="{{ estudiante.nombre }}" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">CI</label>
+        <input type="number" name="ci" class="form-control" value="{{ estudiante.ci }}" required>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Email</label>
+        <input type="email" name="email" class="form-control" value="{{ estudiante.email }}" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Teléfono</label>
+        <input type="text" name="telefono" class="form-control" value="{{ estudiante.telefono }}">
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Foto del estudiante</label>
+
+        <!-- Mostrar foto actual si existe -->
+        {% if estudiante.foto %}
+        <div class="mb-2">
+            <img src="{{ url_for('static', filename='uploads/fotos/' ~ estudiante.foto) }}?v={{ range(1, 999999)|random }}"
+                alt="Foto de {{ estudiante.nombre }}" width="120" class="img-thumbnail">
+        </div>
+        {% endif %}
+
+
+        <!-- Input para subir nueva foto -->
+        <input type="file" name="foto" class="form-control">
+        <small class="text-muted">Si subes una nueva foto, reemplazará la actual.</small>
+    </div>
+
+
+    <button type="submit" class="btn btn-primary">Actualizar</button>
+    <a href="{{ url_for('estudiantes.index') }}" class="btn btn-secondary ms-2">Volver</a>
+</form>
+{% endblock %}

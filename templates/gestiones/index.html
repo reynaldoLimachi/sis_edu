@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}Gestiones{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center my-4"style="max-width:600px; margin:auto;">
+    <h2 class="mb-0">Gestiones Académicas</h2>
+    <a href="{{ url_for('gestiones.create') }}" class="btn btn-success mb-3">+ Nueva Gestión</a>
+</div>
+
+<!-- Tabla de Gestiones -->
+<table class="table table-striped table-bordered text-center"style="max-width:600px; margin:auto;">
+    <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>Año</th>
+            <th>Periodo</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for g in gestiones %}
+        <tr>
+            <td>{{ g.id }}</td>
+            <td>{{ g.anio }}</td>
+            <td>{{ g.periodo }}</td>
+            <td>
+                <a href="{{ url_for('gestiones.edit', id=g.id) }}" class="btn btn-warning btn-sm"">Editar</a>
+                <a href=" {{ url_for('gestiones.delete', id=g.id) }}" class="btn btn-sm btn-danger"
+                    onclick="return confirm('¿Eliminar esta gestión?')">Eliminar</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+<!------------------------------>
+
+<div class="d-flex justify-content-between align-items-center my-4" style="max-width:600px; margin:auto;">
+    <h2>Lista de Aulas</h2>
+    <a href="{{ url_for('aulas.create') }}" class="btn btn-success">+ Nuevo Aula</a>
+</div>
+
+<table class="table table-striped table-bordered text-center"style="max-width:600px; margin:auto;">
+    <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Capacidad</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for a in aulas %}
+        <tr>
+            <td>{{ a.id }}</td>
+            <td>{{ a.nombre }}</td>
+            <td>{{ a.capacidad }}</td>
+            <td>
+                <a href="{{ url_for('aulas.edit', id=a.id) }}" class="btn btn-warning btn-sm">Editar</a>
+                <form action="{{ url_for('aulas.delete', id=a.id) }}" method="POST" style="display:inline;">
+                    <button type="submit" class="btn btn-danger btn-sm"
+                        onclick="return confirm('¿Seguro que deseas eliminar?')">Eliminar</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

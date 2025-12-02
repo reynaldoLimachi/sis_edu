@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2 class="text-center mb-3">Carreras - Gestión de Notas</h2>
+
+<div class="container">
+  <div class="row g-3 justify-content-center">
+
+    {% for c in carreras %}
+    <div class="col-6 col-md-4 col-lg-3">
+      <div class="card shadow-sm h-100" style="border-radius: 12px; max-width: 180px; margin: auto;">
+
+        <!-- Imagen CUADRADA más pequeña -->
+        <div style="
+                    width: 150px;
+                    height: 150px;
+                    margin: auto;
+                    overflow: hidden;
+                    border-top-left-radius: 12px;
+                    border-top-right-radius: 12px;
+                ">
+          <img src="{{ url_for('static', filename='images/carrera' ~ c.id ~ '.jpg') }}" alt="Imagen de {{ c.nombre }}"
+            style="
+                            width: 100%;
+                            height: 100%;
+                            object-fit: cover;
+                        ">
+        </div>
+
+        <div class="card-body text-center p-2">
+          <h6 class="card-title mb-1" style="font-size: 0.9rem;">{{ c.nombre }}</h6>
+
+
+          <a href="/notas/carrera/{{ c.id }}/semestres" class="btn btn-primary btn-sm">
+            Ver más
+          </a>
+
+        </div>
+
+      </div>
+    </div>
+    {% endfor %}
+
+  </div>
+</div>
+
+{% endblock %}

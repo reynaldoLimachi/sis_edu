@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2 class="text-center mb-3">Carrera: {{ carrera.nombre }}</h2>
+<p class="text-center text-muted mb-4">Selecciona un semestre para listar estudiantes</p>
+
+<div class="container">
+    <div class="row g-3 justify-content-center">
+
+        {% for s in semestres %}
+        <div class="col-6 col-md-4 col-lg-3">
+            <div class="card shadow-sm h-100" style="border-radius: 12px; max-width: 160px; margin: auto;">
+
+                <div class="card-body text-center p-2">
+                    <h6 class="card-title mb-2" style="font-size: 0.9rem;">Semestre {{ s }}</h6>
+
+                    <a href="/notas/carrera/{{ carrera.id }}/semestre/{{ loop.index }}" class="btn btn-primary btn-sm">
+                        Listar Estudiantes
+                    </a>
+
+                </div>
+
+            </div>
+        </div>
+        {% endfor %}
+
+    </div>
+</div>
+<a href="javascript:history.back()" class="btn btn-secondary mt-3">Volver</a>
+{% endblock %}

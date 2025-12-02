@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h3>Certificados Emitidos</h3>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Estudiante</th>
+            <th>Carrera</th>
+            <th>Fecha</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for c in certificados %}
+        <tr>
+            <td>{{ c.id }}</td>
+            <td>{{ c.estudiante.nombre }}</td>
+            <td>{{ c.carrera.nombre }}</td>
+            <td>{{ c.fecha_emision }}</td>
+            <td>
+                <a class="btn btn-sm btn-primary" href="{{ url_for('certificados.view', id=c.id) }}">Ver</a>
+                <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('certificados.pdf', id=c.id) }}" target="_blank">PDF</a>
+                <!--<button class="btn btn-sm btn-outline-success" onclick="imprimirCertificado({{ c.id|tojson }})">Imprimir</button>-->
+
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<script>
+    function imprimirCertificado(id) {
+        const url = "{{ url_for('certificados.view', id=0) }}".replace('0', id);
+        const w = window.open(url, '_blank');
+        w.onload = () => w.print();
+    }
+</script>
+
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Editar Certificado{% endblock %}
+
+{% block content %}
+<h2 class="my-4">Editar Certificado</h2>
+
+<form action="{{ url_for('certificados.update', id=certificado.id) }}" method="POST">
+    <div class="mb-3">
+        <label class="form-label">Estudiante</label>
+        <select name="estudiante_id" class="form-select" required>
+            {% for e in estudiantes %}
+            <option value="{{ e.id }}" {% if certificado.estudiante_id == e.id %}selected{% endif %}>{{ e.nombre }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Carrera</label>
+        <select name="carrera_id" class="form-select" required>
+            {% for c in carreras %}
+            <option value="{{ c.id }}" {% if certificado.carrera_id == c.id %}selected{% endif %}>{{ c.nombre }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Descripción</label>
+        <input type="text" name="descripcion" class="form-control" value="{{ certificado.descripcion }}">
+    </div>
+    <button type="submit" class="btn btn-primary">Actualizar</button>
+</form>
+{% endblock %}

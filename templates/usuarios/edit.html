@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Editar Usuario{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <h2 class="my-4 text-center">Editar Usuario</h2>
+
+        <!-- Mostrar mensajes de flash -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            {% for category, message in messages %}
+              <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+              </div>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+
+        <form action="{{ url_for('usuario.update', id=usuario.id) }}" method="POST">
+            <div class="mb-3">
+                <label class="form-label">Nombre</label>
+                <input type="text" name="nombre" class="form-control" value="{{ usuario.nombre }}" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Email</label>
+                <input type="email" name="email" class="form-control" value="{{ usuario.email }}" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Contraseña</label>
+                <input type="password" name="password" class="form-control" placeholder="Dejar en blanco para no cambiar">
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Rol</label>
+                <select name="rol" class="form-select" required>
+                    <option value="">-- Seleccione rol --</option>
+                    <option value="admin" {% if usuario.rol == 'admin' %}selected{% endif %}>Admin</option>
+                    <option value="docente" {% if usuario.rol == 'docente' %}selected{% endif %}>Docente</option>
+                    <option value="estudiante" {% if usuario.rol == 'estudiante' %}selected{% endif %}>Estudiante</option>
+                </select>
+            </div>
+            <button type="submit" class="btn btn-primary w-100">Actualizar</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

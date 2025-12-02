@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2 class="text-center mb-3">
+    Carrera: {{ carrera.nombre }} - Semestre {{ semestre }}
+</h2>
+<p class="text-center text-muted mb-4">Lista de estudiantes registrados</p>
+
+<div class="container">
+    <div class="table-responsive">
+        <table class="table table-striped table-hover">
+            <thead class="table-dark">
+                <tr>
+                    <th>#</th>
+                    <th>Nombre Completo</th>                    
+                    <th>Nro. de Carnet</th>
+                    <th>Email</th>
+                    <th>Telefono</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for e in estudiantes %}
+                <tr>
+                    <td>{{ loop.index }}</td>
+                    <td>{{ e.nombre }}</td>                    
+                    <td>{{ e.ci }}</td>
+                    <td>{{ e.email }}</td>
+                    <td>{{ e.telefono }}</td>
+                    <td>
+                        <!-- Enlace para ver detalles de notas -->
+                        <a href="/notas/estudiante/{{ e.id }}" class="btn btn-sm btn-info">
+                            Ver detalles
+                        </a>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="5" class="text-center">No hay estudiantes registrados en este semestre</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+<a href="javascript:history.back()" class="btn btn-secondary mt-3">Volver</a>
+{% endblock %}

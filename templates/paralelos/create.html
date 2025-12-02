@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Crear Paralelo{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h3>Crear Nuevo Paralelo</h3>    
+
+    <form action="{{ url_for('paralelos.create') }}" method="POST" class="card p-4 shadow-sm">
+
+        <div class="mb-3">
+            <label class="form-label">Nombre (A, B, C)</label>
+            <input type="text" name="nombre" class="form-control" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Materia</label>
+            <select name="materia_id" class="form-select" required>
+                {% for m in materias %}
+                    <option value="{{ m.id }}">{{ m.nombre }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Docente</label>
+            <select name="docente_id" class="form-select" required>
+                {% for d in docentes %}
+                    <option value="{{ d.id }}">{{ d.nombre }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Semestre</label>
+            <select name="semestre_id" class="form-select" required>
+                {% for s in semestres %}
+                    <option value="{{ s.id }}">{{ s.nombre }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Turno</label>
+            <select name="turno_id" class="form-select" required>
+                {% for t in turnos %}
+                    <option value="{{ t.id }}">{{ t.nombre }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100 mt-3">Guardar</button>
+    </form>
+</div>
+{% endblock %}

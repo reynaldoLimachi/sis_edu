@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+    <h3>Estudiantes de la materia: {{ materia.nombre }}</h3>
+
+    {% if estudiantes %}
+    <table class="table table-striped table-hover">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Nombre</th>
+                <th>CI</th>
+                <th>Email</th>
+                <th>Teléfono</th>
+                <th>Semestre</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for e in estudiantes %}
+            <tr>
+                <td>{{ loop.index }}</td>
+                <td>{{ e.nombre }}</td>
+                <td>{{ e.ci }}</td>
+                <td>{{ e.email }}</td>
+                <td>{{ e.telefono }}</td>
+                <td>{{ e.semestre_nombre }}</td>
+                <td>
+                    <a href="{{ url_for('panel_notas.registrar_notas', estudiante_id=e.id, materia_id=materia.id) }}"
+                        class="btn btn-sm btn-outline-success">
+                        Ver / Registrar Notas
+                    </a>
+
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p>No hay estudiantes inscritos en esta materia.</p>
+    {% endif %}
+</div>
+<a href="{{ url_for('panel_docente.index') }}" class="btn btn-secondary mt-3">
+    ← Volver al Panel Docente
+</a>
+
+{% endblock %}

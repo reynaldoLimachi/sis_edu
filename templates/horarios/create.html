@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block title %}Nuevo Horario{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h3 class="mb-3">➕ Registrar Nuevo Horario</h3>
+
+    <a href="{{ url_for('horarios.index') }}" class="btn btn-secondary mb-3">⬅ Volver</a>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <form action="{{ url_for('horarios.store') }}" method="POST" class="card p-4 shadow-sm">
+
+        <!-- Paralelo -->
+        <div class="mb-3">
+            <label class="form-label">Paralelo</label>
+            <select name="paralelo_id" class="form-select" required>
+                <option value="">Seleccione un paralelo</option>
+
+                {% for p in paralelos %}
+                    <option value="{{ p.id }}">
+                        Paralelo {{ p.nombre }} | {{ p.materia.nombre }} | Docente: {{ p.docente.nombre }} | Turno: {{ p.turno.nombre }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <!-- Día -->
+        <div class="mb-3">
+            <label class="form-label">Día</label>
+            <select name="dia" class="form-select" required>
+                <option value="">Seleccione un día</option>
+
+                {% for d in dias %}
+                <option value="{{ d }}">{{ d | capitalize }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <!-- Hora inicio -->
+        <div class="mb-3">
+            <label class="form-label">Hora Inicio</label>
+            <input type="time" name="hora_inicio" class="form-control" required>
+        </div>
+
+        <!-- Hora fin -->
+        <div class="mb-3">
+            <label class="form-label">Hora Fin</label>
+            <input type="time" name="hora_fin" class="form-control" required>
+        </div>
+
+        <!-- Aula -->
+        <div class="mb-3">
+            <label class="form-label">Aula</label>
+            <select name="aula_id" class="form-select" required>
+                <option value="">Seleccione un aula</option>
+
+                {% for a in aulas %}
+                    <option value="{{ a.id }}">{{ a.nombre }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <!-- Botón guardar -->
+        <button type="submit" class="btn btn-primary w-100 mt-3">
+            Guardar Horario
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+
+{% block title %}Turnos{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center my-4">
+    <h3>Lista de Turnos</h3>
+    <a href="{{ url_for('turnos.create') }}" class="btn btn-success mb-2">+ Nuevo Turno</a>
+</div>
+
+<table class="table table-striped table-bordered">
+    <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for t in turnos %}
+        <tr>
+            <td>{{ t.id }}</td>
+            <td>{{ t.nombre }}</td>
+            <td>{{ t.estado or 'Sin estado' }}</td>
+
+            <td>
+                <a class="btn btn-warning btn-sm" href="{{ url_for('turnos.edit', id=t.id) }}">Editar</a>
+                <a class="btn btn-danger btn-sm" href="{{ url_for('turnos.delete', id=t.id) }}">Eliminar</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+
+
+
+
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3> Lista de Paralelos</h3>
+        <a href="{{ url_for('paralelos.create') }}" class="btn btn-success mb-2">+ Nuevo Paralelo</a>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    {% for category, message in messages %}
+    <div class="alert alert-{{ category }} alert-dismissible fade show">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+    {% endfor %}
+    {% endif %}
+    {% endwith %}
+
+    <table class="table table-striped table-bordered">
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Materia</th>
+                <th>Docente</th>
+                <th>Semestre</th>
+                <th>Turno</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for p in paralelos %}
+            <tr>
+                <td>{{ p.id }}</td>
+                <td>{{ p.nombre }}</td>
+                <td>{{ p.materia.nombre if p.materia else 'Sin materia' }}</td>
+                <td>{{ p.docente.nombre if p.docente else 'Sin docente' }}</td>
+                <td>{{ p.semestre.nombre if p.semestre else 'Sin semestre' }}</td>
+                <td>{{ p.turno.nombre if p.turno else 'Sin turno' }}</td>
+                <td>
+                    <a href="{{ url_for('paralelos.edit', id=p.id) }}" class="btn btn-warning btn-sm">Editar</a>
+                    <form action="{{ url_for('paralelos.delete', id=p.id) }}" method="POST" style="display:inline;">
+                        <button type="submit" class="btn btn-danger btn-sm"
+                            onclick="return confirm('¿Seguro que deseas eliminar?')">Eliminar</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+{% endblock %}

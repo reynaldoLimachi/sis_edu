@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Editar Nota{% endblock %}
+
+{% block content %}
+<h2 class="my-4">Editar Nota</h2>
+
+<form action="{{ url_for('notas.update', id=nota.id) }}" method="POST">
+
+    <div class="mb-3">
+        <label class="form-label">Estudiante</label>
+        <select name="estudiante_id" class="form-select" required>
+            {% for e in estudiantes %}
+            <option value="{{ e.id }}" {% if nota.estudiante_id == e.id %}selected{% endif %}>
+                {{ e.nombre }}
+            </option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Materia</label>
+        <select name="materia_id" class="form-select" required>
+            {% for m in materias %}
+            <option value="{{ m.id }}" {% if nota.materia_id == m.id %}selected{% endif %}>
+                {{ m.nombre }}
+            </option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Primer Parcial</label>
+        <input type="number" name="primer_parcial" class="form-control"
+               value="{{ nota.primer_parcial }}" min="0" max="100" required>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Segundo Parcial</label>
+        <input type="number" name="segundo_parcial" class="form-control"
+               value="{{ nota.segundo_parcial }}" min="0" max="100" required>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Tercer Parcial</label>
+        <input type="number" name="tercer_parcial" class="form-control"
+               value="{{ nota.tercer_parcial }}" min="0" max="100" required>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Actualizar</button>
+    <a href="{{ url_for('notas.index') }}" class="btn btn-secondary">Cancelar</a>
+
+</form>
+{% endblock %}

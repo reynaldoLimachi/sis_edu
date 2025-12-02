@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Editar Semestre{% endblock %}
+
+{% block content %}
+<h2 class="my-4">Editar Semestre</h2>
+
+<form action="{{ url_for('semestres.update', id=semestre.id) }}" method="POST">
+    <div class="mb-3">
+        <label class="form-label">Nombre</label>
+        <input type="text" name="nombre" class="form-control" value="{{ semestre.nombre }}" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Estado</label>
+        <select name="estado" class="form-select" required>
+            <option value="">-- Seleccione estado --</option>
+            <option value="Activo" {% if semestre.estado == 'Activo' %}selected{% endif %}>Activo</option>
+            <option value="Inactivo" {% if semestre.estado == 'Inactivo' %}selected{% endif %}>Inactivo</option>
+        </select>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Actualizar</button>
+    <a href="{{ url_for('semestres.index') }}" class="btn btn-secondary">Atrás</a>
+</form>
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+
+            <div class="card shadow-lg border-0 rounded-4">
+                <div class="card-body p-5 text-center">
+
+                    <!-- Logo (opcional) -->
+                    <img src="/static/images/logo_cetal.jpg" alt="Logo" width="150" class="mb-3">
+
+                    <h2 class="fw-bold text-dark mb-3" style="font-size: 2rem;">
+                        Centro de Estudios Técnicos Acelerados
+                    </h2>
+
+                    <hr style="border-top: 2px solid #575555; width: 60%; margin: 0 auto 20px auto;">
+
+                    <h4 class="text-secondary mt-4">
+                        Bienvenido, {{ nombre }} <br>
+                        <span class="badge mt-2" style="background-color: #a2a9ae;">
+                            Rol: {{ rol }}
+                            </span>
+
+                    </h4>
+
+                    <p class="text-muted mb-4">
+                        Seleccione una opción del menú superior para continuar.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}

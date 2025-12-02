@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}Login{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-center align-items-center" style="min-height: 90vh;">
+    <div class="card shadow-lg p-4" style="width: 380px; border-radius: 18px;">
+        
+        <!-- Ícono superior -->
+        <div class="text-center mb-3">
+            <i class="bi bi-person-circle" style="font-size: 64px; color: #0d6efd;"></i>
+        </div>
+
+        <h3 class="text-center mb-4">Iniciar Sesión</h3>
+
+        {% if error %}
+        <div class="alert alert-danger text-center py-2">{{ error }}</div>
+        {% endif %}
+
+        <form method="POST">
+            <div class="mb-3">
+                <label for="email" class="form-label">Correo electrónico</label>
+                <input type="email" 
+                       class="form-control form-control-lg" 
+                       id="email" 
+                       name="email" 
+                       placeholder="tucorreo@mail.com"
+                       required>
+            </div>
+
+            <div class="mb-3">
+                <label for="password" class="form-label">Contraseña</label>
+                <input type="password" 
+                       class="form-control form-control-lg" 
+                       id="password" 
+                       name="password" 
+                       placeholder="••••••••"
+                       required>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-lg w-100">
+                <i class="bi bi-box-arrow-in-right"></i> Ingresar
+            </button>
+        </form>
+
+        {% if session.get('rol') == 'admin' %}
+        <p class="mt-3 text-center">
+            <a href="/usuarios/create" class="text-decoration-none">
+                <i class="bi bi-person-plus"></i> Registrar nuevo usuario
+            </a>
+        </p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

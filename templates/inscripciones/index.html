@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Inscripciones{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center my-4">
+    <h2 class="mb-0">Inscripciones</h2>
+    <a class="btn btn-success mb-3" href="{{ url_for('inscripciones.create') }}">+ Nueva Inscripción</a>
+</div>
+
+<table class="table table-striped table-bordered">
+    <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>Estudiante</th>
+            <th>Carrera</th>
+            <th>Semestre</th>
+            <th>Materia</th>
+            <th>Turno</th>
+            <th>Gestión</th>
+            <th>Fecha</th>
+            <th>Paralelo</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for i in inscripciones %}
+        <tr>
+            <td>{{ i.id }}</td>
+            <td>{{ i.estudiante.nombre }}</td>
+            <td>{{ i.carrera.nombre }}</td>
+            <td>{{ i.semestre.nombre }}</td>
+            <td>{{ i.materia.nombre }}</td>
+            <td>{{ i.turno.nombre }}</td>
+            <td>{{ i.gestion.periodo }}-{{ i.gestion.anio }}</td>
+            <td>{{ i.fecha_inscripcion.strftime('%d-%m-%Y') }}</td>
+            <td>
+                {{ i.paralelo.nombre if i.paralelo else 'No asignado' }}
+            </td>
+            
+            <td>
+                <a class="btn btn-warning btn-sm" href="{{ url_for('inscripciones.edit', id=i.id) }}">Editar</a>
+
+                <a class="btn btn-danger btn-sm" href="{{ url_for('inscripciones.delete', id=i.id) }}"
+                    onclick="return confirm('¿Eliminar?')">Eliminar</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

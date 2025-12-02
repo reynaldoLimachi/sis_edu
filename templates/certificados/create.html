@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h3>Emitir Certificado</h3>
+
+<form action="{{ url_for('certificados.store') }}" method="POST">
+
+    <div class="mb-3">
+        <label class="form-label">Estudiante</label>
+        <select name="estudiante_id" class="form-select" required>
+            <option value="">-- Seleccione --</option>
+            {% for e in estudiantes %}
+            <option value="{{ e.id }}">{{ e.nombre }}</option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Carrera</label>
+        <select name="carrera_id" class="form-select" required>
+            <option value="">-- Seleccione --</option>
+            {% for c in carreras %}
+            <option value="{{ c.id }}">{{ c.nombre }}</option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Descripción</label>
+        <textarea name="descripcion" class="form-control" rows="3"></textarea>
+    </div>
+
+    <button class="btn btn-success">Guardar</button>
+</form>
+
+{% endblock %}

@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block title %}Crear Inscripción{% endblock %}
+
+{% block content %}
+<h2 class="my-4">Nueva Inscripción</h2>
+
+<form action="{{ url_for('inscripciones.store') }}" method="POST">
+    <div class="mb-3">
+        <label class="form-label">Estudiante</label>
+        <select name="estudiante_id" class="form-select" required>
+            <option value="" disabled selected>--Seleccione un Estudiante--</option>
+            {% for e in estudiantes %}
+            <option value="{{ e.id }}">{{ e.nombre }}</option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Carrera</label>
+        <select name="carrera_id" class="form-select" required>
+            <option value="" disabled selected>--Seleccione una Carrera--</option>
+            {% for c in carreras %}
+            <option value="{{ c.id }}">{{ c.nombre }}</option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Semestre</label>
+        <select name="semestre_id" class="form-select" required>
+            <option value="" disabled selected>--Seleccione un Semestre--</option>
+            {% for s in semestres %}
+            <option value="{{ s.id }}">{{ s.nombre }}</option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Materia</label>
+        <select name="materia_id" class="form-select" required>
+            <option value="" disabled selected>--Seleccione una Materia--</option>
+            {% for m in materias %}
+            <option value="{{ m.id }}">{{ m.nombre }}</option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Turno</label>
+        <select name="turno_id" class="form-select" required>
+            <option value="" disabled selected>--Seleccione un Turno--</option>
+            {% for t in turnos %}
+            <option value="{{ t.id }}">{{ t.nombre }}</option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Gestión</label>
+        <select name="gestion_id" class="form-select" required>
+            <option value="" disabled selected>--Seleccione una Gestión--</option>
+            {% for g in gestiones %}
+            <option value="{{ g.id }}">{{ g.periodo }}-{{ g.anio }}</option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Paralelo</label>
+        <select name="paralelo_id" class="form-select" required>
+            <option value="" disabled selected>--Seleccione un Paralelo--</option>
+            {% for p in paralelos %}
+            <option value="{{ p.id }}">{{ p.nombre }}</option>
+            {% endfor %}
+        </select>
+    </div>
+
+
+    <div class="mb-3">
+        <label class="form-label">Fecha de Inscripción</label>
+        <input type="date" name="fecha_inscripcion" class="form-control">
+    </div>
+
+    <button type="submit" class="btn btn-success">Guardar</button>
+</form>
+{% endblock %}

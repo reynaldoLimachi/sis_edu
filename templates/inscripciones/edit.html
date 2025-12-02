@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block title %}Editar Inscripción{% endblock %}
+
+{% block content %}
+<h2 class="my-4">Editar Inscripción</h2>
+
+<form action="{{ url_for('inscripciones.update', id=inscripcion.id) }}" method="POST">
+    <div class="mb-3">
+        <label class="form-label">Estudiante</label>
+        <select name="estudiante_id" class="form-select" required>
+            {% for e in estudiantes %}
+            <option value="{{ e.id }}" {% if inscripcion.estudiante_id==e.id %}selected{% endif %}>{{ e.nombre }}
+            </option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Carrera</label>
+        <select name="carrera_id" class="form-select" required>
+            {% for c in carreras %}
+            <option value="{{ c.id }}" {% if inscripcion.carrera_id==c.id %}selected{% endif %}>{{ c.nombre }}</option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Semestre</label>
+        <select name="semestre_id" class="form-select" required>
+            {% for s in semestres %}
+            <option value="{{ s.id }}" {% if inscripcion.semestre_id==s.id %}selected{% endif %}>{{ s.nombre }}</option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Materia</label>
+        <select name="materia_id" class="form-select" required>
+            {% for m in materias %}
+            <option value="{{ m.id }}" {% if inscripcion.materia_id==m.id %}selected{% endif %}>{{ m.nombre }}</option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Turno</label>
+        <select name="turno_id" class="form-select" required>
+            {% for t in turnos %}
+            <option value="{{ t.id }}" {% if inscripcion.turno_id==t.id %}selected{% endif %}>{{ t.nombre }}</option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Gestión</label>
+        <select name="gestion_id" class="form-select" required>
+            {% for g in gestiones %}
+            <option value="{{ g.id }}" {% if inscripcion.gestion_id==g.id %}selected{% endif %}>{{ g.periodo }}-{{
+                g.anio }}</option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Fecha de Inscripción</label>
+        <input type="date" name="fecha_inscripcion" class="form-control" value="{{ inscripcion.fecha_inscripcion }}">
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Paralelo</label>
+        <select name="paralelo_id" class="form-select" required>
+            <option value="" disabled>--Seleccione un Paralelo--</option>
+            {% for p in paralelos %}
+            <option value="{{ p.id }}" {% if inscripcion.paralelo_id==p.id %}selected{% endif %}>
+                {{ p.nombre }}
+            </option>
+            {% endfor %}
+        </select>
+    </div>
+
+
+
+    <button type="submit" class="btn btn-primary">Actualizar</button>
+</form>
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Editar Aula{% endblock %}
+
+{% block content %}
+<h2>Editar Aula</h2>
+
+<form method="POST">
+    <div class="mb-3">
+        <label class="form-label">Nombre</label>
+        <input type="text" name="nombre" class="form-control" required
+               value="{{ aula.nombre }}">
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Capacidad</label>
+        <input type="number" name="capacidad" class="form-control" required
+               value="{{ aula.capacidad }}">
+    </div>
+
+    <button type="submit" class="btn btn-primary">Guardar</button>
+</form>
+{% endblock %}

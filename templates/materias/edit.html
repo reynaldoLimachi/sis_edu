@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Editar Materia{% endblock %}
+
+{% block content %}
+<h2 class="my-4">Editar Materia</h2>
+
+<form action="{{ url_for('materias.update', id=materia.id) }}" method="POST">
+    <div class="mb-3">
+        <label class="form-label">Nombre</label>
+        <input type="text" name="nombre" class="form-control" value="{{ materia.nombre }}" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Código</label>
+        <input type="text" name="codigo" class="form-control" value="{{ materia.codigo }}" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Docente</label>
+        <select name="docente_id" class="form-select" required>
+            <option value="">-- Seleccione docente --</option>
+            {% for d in docentes %}
+            <option value="{{ d.id }}" {% if materia.docente_id == d.id %}selected{% endif %}>{{ d.nombre }}</option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Carrera</label>
+        <select name="carrera_id" class="form-select" required>
+            <option value="">-- Seleccione Carrera --</option>
+            {% for c in carreras %}
+            <option value="{{ c.id }}" {% if materia.carrera_id == c.id %}selected{% endif %}>{{ c.nombre }}</option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Semestre</label>
+        <select name="semestre_id" class="form-select" required>
+            <option value="">-- Seleccione Semestre --</option>
+            {% for s in semestres %}
+            <option value="{{ s.id }}" {% if materia.semestre_id == s.id %}selected{% endif %}>{{ s.nombre }}</option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Actualizar</button>
+    <a href="{{ url_for('materias.index') }}" class="btn btn-secondary">Atrás</a>
+</form>
+{% endblock %}
